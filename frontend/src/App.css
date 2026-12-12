@@ -1,4 +1,5 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap");
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
 
 * {
   margin: 0;
@@ -11,14 +12,12 @@ html {
 }
 
 body {
-  font-family: "DM Sans", sans-serif;
+  font-family: 'DM Sans', sans-serif;
   background: #fffdfb;
   color: #242424;
 }
 
-button,
-input,
-select {
+button, input, select {
   font: inherit;
 }
 
@@ -42,7 +41,7 @@ a {
 }
 
 .logo {
-  font-family: "Outfit", sans-serif;
+  font-family: 'Outfit', sans-serif;
   font-size: 29px;
   font-weight: 800;
   color: #292929;
@@ -113,7 +112,7 @@ a {
 }
 
 .hero h1 {
-  font-family: "Outfit", sans-serif;
+  font-family: 'Outfit', sans-serif;
   font-size: clamp(42px, 5vw, 66px);
   line-height: 1.1;
   margin: 20px 0;
@@ -238,7 +237,7 @@ a {
 }
 
 .section-heading h2 {
-  font-family: "Outfit", sans-serif;
+  font-family: 'Outfit', sans-serif;
   font-size: 31px;
   margin-top: 8px;
 }
@@ -401,7 +400,7 @@ a {
 }
 
 .restaurant-title h3 {
-  font-family: "Outfit", sans-serif;
+  font-family: 'Outfit', sans-serif;
   font-size: 18px;
 }
 
