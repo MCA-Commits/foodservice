@@ -1,16 +1,47 @@
-# React + Vite
+# FSOW Frontend (React + Vite & Auth Pages)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+## Login & Registration Pages (HTML, CSS, JS)
 
-Currently, two official plugins are available:
+The standalone authentication frontend lives directly inside `frontend/`:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- `login.html` — Modern sign-in page
+- `register.html` — Modern account registration page
+- `style.css` — Shared responsive styling for Login & Register
+- `auth.js` — Client-side validation, password visibility toggle, strength meter, and browser `localStorage` demo auth (with PBKDF2 hashing)
 
-## React Compiler
+You can customize or replace the code inside `login.html`, `register.html`, `style.css`, and `auth.js`, then run it directly from the VS Code terminal.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+> **Note:** Registration and sign-in currently use browser `localStorage` for demo purposes without a backend. Do not use real credentials; production authentication should be connected to a backend API.
 
-## Expanding the Oxlint configuration
+## Run in VS Code Terminal
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Then open:
+
+- Home page: `http://localhost:5173/`
+- Login page: `http://localhost:5173/login.html`
+- Register page: `http://localhost:5173/register.html`
+
+To verify production build and lint:
+
+```bash
+npm run lint
+npm run build
+```
+
+## GitHub Push & Pull Workflow
+
+Run from the repository root (`foodservice`):
+
+```bash
+git status
+git pull origin feature-login-register
+git add frontend/
+git commit -m "Update modern login and register frontend"
+git push -u origin feature-login-register
+```

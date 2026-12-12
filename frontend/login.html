@@ -3,40 +3,138 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Login Page</title>
+    <title>Sign In | FSOW — Food Service on the Web</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <div class="container">
-      <h2>Welcome Back</h2>
-      <p>Login to your account</p>
+    <main class="auth-shell">
+      <aside class="auth-brand-panel" aria-label="FSOW highlights">
+        <div class="brand-top">
+          <a href="index.html" class="brand-logo">
+            <span class="brand-icon" aria-hidden="true">🍴</span>
+            <span>FSOW<span class="brand-dot">.</span></span>
+          </a>
+          <span class="brand-badge">Crave It • Order It • Track It</span>
+        </div>
 
-      <form onsubmit="return loginUser(event);">
-        <input
-          type="email"
-          id="loginEmail"
-          placeholder="Email Address"
-          required
-        />
+        <div class="brand-copy">
+          <p class="eyebrow">GOOD FOOD, GOOD MOOD</p>
+          <h1>Your favourite meals, delivered fast.</h1>
+          <p class="brand-subtitle">
+            Sign in to explore nearby restaurants, reorder your go-to dishes, and
+            track every delivery in real time.
+          </p>
 
-        <input
-          type="password"
-          id="loginPassword"
-          placeholder="Password"
-          required
-        />
+          <ul class="feature-list">
+            <li>
+              <span class="feature-dot" aria-hidden="true">⚡</span>
+              <div>
+                <strong>Express Checkout</strong>
+                <span>Saved addresses and instant cart sync.</span>
+              </div>
+            </li>
+            <li>
+              <span class="feature-dot" aria-hidden="true">📍</span>
+              <div>
+                <strong>Live Order Tracking</strong>
+                <span>Follow preparation to doorstep delivery.</span>
+              </div>
+            </li>
+            <li>
+              <span class="feature-dot" aria-hidden="true">🏷️</span>
+              <div>
+                <strong>Member Offers</strong>
+                <span>Unlock exclusive restaurant deals and promos.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
 
-        <button type="submit">Login</button>
-      </form>
+        <div class="brand-footer">
+          <span>FSOW Platform • Chennai, India</span>
+        </div>
+      </aside>
 
-      <p id="loginMessage"></p>
+      <section class="auth-form-panel">
+        <div class="auth-card">
+          <div class="card-topbar">
+            <a href="index.html" class="mobile-brand">
+              <span aria-hidden="true">🍴</span> FSOW<span class="brand-dot">.</span>
+            </a>
+            <a href="index.html" class="back-link">← Back to Home</a>
+          </div>
 
-      <p>
-        Don't have an account?
-        <a href="register.html">Register</a>
-      </p>
-    </div>
+          <header class="card-header">
+            <h2>Welcome back</h2>
+            <p>Enter your credentials to sign in to your account.</p>
+          </header>
 
-    <script src="script.js"></script>
+          <form id="loginForm" class="auth-form" novalidate>
+            <div class="field">
+              <label for="loginEmail">Email address</label>
+              <input
+                type="email"
+                id="loginEmail"
+                name="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required
+              />
+            </div>
+
+            <div class="field">
+              <div class="label-row">
+                <label for="loginPassword">Password</label>
+                <a href="#" id="forgotLink" class="inline-link">Forgot password?</a>
+              </div>
+              <div class="password-wrap">
+                <input
+                  type="password"
+                  id="loginPassword"
+                  name="password"
+                  placeholder="Enter your password"
+                  autocomplete="current-password"
+                  required
+                />
+                <button
+                  type="button"
+                  class="toggle-btn"
+                  data-toggle="loginPassword"
+                  aria-label="Show password"
+                  aria-pressed="false"
+                >
+                  Show
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" class="primary-btn">Sign In</button>
+
+            <p id="loginMessage" class="form-message" role="status" aria-live="polite"></p>
+          </form>
+
+          <div id="sessionPanel" class="session-panel" hidden>
+            <p id="sessionText"></p>
+            <div class="session-actions">
+              <a href="index.html" class="secondary-btn">Explore Restaurants</a>
+              <button type="button" id="logoutBtn" class="ghost-btn">Sign Out</button>
+            </div>
+          </div>
+
+          <footer class="card-footer">
+            <span>New to FSOW?</span>
+            <a href="register.html">Create an account</a>
+          </footer>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./auth.js"></script>
   </body>
 </html>
