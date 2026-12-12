@@ -59,7 +59,7 @@ export default function DishCustomizationModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/40 p-0 backdrop-blur-sm sm:items-center sm:p-6"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-zinc-950/40 p-0 backdrop-blur-sm sm:items-center sm:p-6"
       role="dialog"
       aria-modal="true"
       aria-label={`Customize ${dish.name}`}
@@ -67,7 +67,7 @@ export default function DishCustomizationModal({
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      <div className="max-h-[92vh] w-full overflow-y-auto rounded-t-2xl border border-orange-100 bg-white shadow-2xl sm:max-w-lg sm:rounded-xl">
+      <div className="max-h-[92vh] w-full overflow-y-auto rounded-t-2xl border border-zinc-200 bg-white shadow-2xl sm:max-w-lg sm:rounded-xl">
         <div className="relative h-44">
           {dish.image ? (
             <img
@@ -76,16 +76,16 @@ export default function DishCustomizationModal({
               className="h-full w-full object-cover"
               onError={(event) => {
                 event.currentTarget.onerror = null;
-                event.currentTarget.src = "/images/dish-fallback.svg";
+                event.currentTarget.src = "/images/image-fallback.svg";
               }}
             />
           ) : (
-            <div className="h-full bg-orange-50" />
+            <div className="h-full bg-zinc-100" />
           )}
           <button
             type="button"
             onClick={onClose}
-            className="absolute right-4 top-4 rounded-full bg-white p-2 text-slate-700 shadow-md"
+            className="absolute right-4 top-4 rounded-full bg-white p-2 text-zinc-950 shadow-md"
             aria-label="Close customization"
           >
             <X size={18} />
@@ -98,12 +98,12 @@ export default function DishCustomizationModal({
               <DietaryBadge isVeg={dish.isVeg} />
               <h2 className="text-xl font-bold text-zinc-950">{dish.name}</h2>
             </div>
-            <p className="mt-1 text-sm text-slate-500">{dish.description}</p>
+            <p className="mt-1 text-sm text-zinc-600">{dish.description}</p>
           </div>
 
           {portions.length > 0 && (
             <fieldset>
-              <legend className="mb-2 font-semibold text-slate-900">Portion size</legend>
+              <legend className="mb-2 font-semibold text-zinc-950">Portion size</legend>
               <div className="grid grid-cols-3 gap-2">
                 {portions.map((item) => (
                   <label
@@ -111,7 +111,7 @@ export default function DishCustomizationModal({
                     className={`cursor-pointer rounded-xl border p-3 text-center text-sm ${
                       portion?.name === item.name
                         ? "border-orange-500 bg-orange-50 font-semibold text-orange-600"
-                        : "border-slate-200 text-slate-700"
+                        : "border-zinc-300 text-zinc-800"
                     }`}
                   >
                     <input
@@ -133,7 +133,7 @@ export default function DishCustomizationModal({
 
           {spices.length > 0 && (
             <fieldset>
-              <legend className="mb-2 font-semibold text-slate-900">Spice level</legend>
+              <legend className="mb-2 font-semibold text-zinc-950">Spice level</legend>
               <div className="grid grid-cols-3 gap-2">
                 {spices.map((level) => (
                   <label
@@ -141,7 +141,7 @@ export default function DishCustomizationModal({
                     className={`cursor-pointer rounded-xl border px-3 py-2 text-center text-sm ${
                       spiceLevel === level
                         ? "border-orange-500 bg-orange-50 font-semibold text-orange-600"
-                        : "border-slate-200 text-slate-700"
+                        : "border-zinc-300 text-zinc-800"
                     }`}
                   >
                     <input
@@ -160,14 +160,14 @@ export default function DishCustomizationModal({
 
           {addOns.length > 0 && (
             <fieldset>
-              <legend className="mb-2 font-semibold text-slate-900">Add-ons</legend>
+              <legend className="mb-2 font-semibold text-zinc-950">Add-ons</legend>
               <div className="space-y-2">
                 {addOns.map((addOn) => (
                   <label
                     key={addOn.name}
-                    className="flex cursor-pointer items-center justify-between rounded-xl border border-slate-200 px-3 py-3"
+                    className="flex cursor-pointer items-center justify-between rounded-xl border border-zinc-300 px-3 py-3"
                   >
-                    <span className="flex items-center gap-3 text-sm text-slate-800">
+                    <span className="flex items-center gap-3 text-sm text-zinc-800">
                       <input
                         type="checkbox"
                         checked={selectedAddOns.includes(addOn.name)}
@@ -176,19 +176,19 @@ export default function DishCustomizationModal({
                       />
                       {addOn.name}
                     </span>
-                    <span className="text-sm font-semibold">+₹{addOn.price}</span>
+                    <span className="text-sm font-semibold text-zinc-950">+₹{addOn.price}</span>
                   </label>
                 ))}
               </div>
             </fieldset>
           )}
 
-          <div className="flex items-center justify-between rounded-xl bg-slate-50 p-3">
+          <div className="flex items-center justify-between rounded-xl bg-zinc-50 p-3">
             <div className="flex items-center gap-3">
               <button
                 type="button"
                 onClick={() => setQuantity((value) => Math.max(1, value - 1))}
-                className="rounded-lg border border-orange-200 p-2 text-orange-500"
+                className="rounded-lg border border-orange-500 p-2 text-orange-500"
                 aria-label="Decrease quantity"
               >
                 <Minus size={16} />
@@ -197,7 +197,7 @@ export default function DishCustomizationModal({
               <button
                 type="button"
                 onClick={() => setQuantity((value) => value + 1)}
-                className="rounded-lg border border-orange-200 p-2 text-orange-500"
+                className="rounded-lg border border-orange-500 p-2 text-orange-500"
                 aria-label="Increase quantity"
               >
                 <Plus size={16} />
@@ -209,9 +209,9 @@ export default function DishCustomizationModal({
                 handleAdd();
                 onClose();
               }}
-              className="rounded-xl bg-orange-500 px-5 py-3 font-bold text-white shadow-sm transition hover:bg-orange-600"
+              className="rounded-xl bg-orange-500 px-5 py-3 font-semibold text-white shadow-sm transition hover:bg-orange-600"
             >
-              Add · ₹{unitPrice * quantity}
+              Add to Cart · ₹{unitPrice * quantity}
             </button>
           </div>
         </div>

@@ -10,13 +10,13 @@ export default function CartPage() {
     useCart();
 
   return (
-    <main className="min-h-screen bg-[#F1FAEE] text-[#1F1F29]">
+    <main className="min-h-screen bg-white text-zinc-950">
       <Navbar />
       <section className="mx-auto w-full max-w-4xl px-4 py-8 sm:px-6">
         <button
           type="button"
           onClick={() => navigate(-1)}
-          className="mb-5 flex items-center gap-2 text-sm font-semibold text-zinc-700 hover:text-[#FF7D00]"
+          className="mb-5 flex items-center gap-2 text-sm font-semibold text-zinc-700 hover:text-orange-500"
         >
           <ArrowLeft size={18} />
           Back
@@ -24,16 +24,16 @@ export default function CartPage() {
 
         <div className="mb-6 flex items-end justify-between gap-4">
           <div>
-            <p className="text-sm font-bold uppercase tracking-widest text-[#FF7D00]">
+            <p className="text-sm font-bold uppercase tracking-widest text-orange-500">
               Your order
             </p>
-            <h1 className="mt-1 text-3xl font-black text-[#1F1F29]">Cart</h1>
+            <h1 className="mt-1 text-3xl font-black text-zinc-950">Cart</h1>
           </div>
           {items.length > 0 && (
             <button
               type="button"
               onClick={clearCart}
-              className="flex items-center gap-2 rounded-xl border border-[#FF1B1C]/30 bg-white px-4 py-2 text-sm font-semibold text-[#FF1B1C]"
+              className="flex items-center gap-2 rounded-xl border border-orange-500 bg-white px-4 py-2 text-sm font-semibold text-orange-600"
             >
               <Trash2 size={16} />
               Clear cart
@@ -52,7 +52,7 @@ export default function CartPage() {
               <button
                 type="button"
                 onClick={() => navigate("/restaurant/demo")}
-                className="mt-5 rounded-xl bg-[#FF7D00] px-5 py-3 font-semibold text-white hover:bg-[#e66f00]"
+                className="mt-5 rounded-xl bg-orange-500 px-5 py-3 font-semibold text-white hover:bg-orange-600"
               >
                 Browse menu
               </button>
@@ -77,11 +77,11 @@ export default function CartPage() {
                         .join(" • ") || "Standard"}
                     </p>
                     <p className="mt-2 font-bold">₹{item.unitPrice}</p>
-                    <div className="mt-3 inline-flex items-center rounded-xl border border-[#FF7D00]">
+                    <div className="mt-3 inline-flex items-center rounded-xl border border-orange-500">
                       <button
                         type="button"
                         onClick={() => updateQuantity(item, item.quantity - 1)}
-                        className="grid h-9 w-9 place-items-center text-[#FF7D00]"
+                        className="grid h-9 w-9 place-items-center text-orange-500"
                         aria-label={`Decrease ${item.name}`}
                       >
                         <Minus size={15} />
@@ -92,7 +92,7 @@ export default function CartPage() {
                       <button
                         type="button"
                         onClick={() => updateQuantity(item, item.quantity + 1)}
-                        className="grid h-9 w-9 place-items-center text-[#FF7D00]"
+                        className="grid h-9 w-9 place-items-center text-orange-500"
                         aria-label={`Increase ${item.name}`}
                       >
                         <Plus size={15} />
@@ -110,7 +110,7 @@ export default function CartPage() {
               ))}
             </div>
 
-            <aside className="h-fit rounded-xl bg-[#1F1F29] p-5 text-white">
+            <aside className="h-fit rounded-xl bg-zinc-950 p-5 text-white">
               <h2 className="text-lg font-bold">Bill details</h2>
               <div className="mt-4 flex justify-between text-sm text-zinc-300">
                 <span>Items</span>
@@ -122,7 +122,7 @@ export default function CartPage() {
               </div>
               <button
                 type="button"
-                className="mt-5 w-full rounded-xl bg-[#FF7D00] px-4 py-3 font-semibold text-white hover:bg-[#e66f00]"
+                className="mt-5 w-full rounded-xl bg-orange-500 px-4 py-3 font-semibold text-white hover:bg-orange-600"
               >
                 Proceed to checkout
               </button>

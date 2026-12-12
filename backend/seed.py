@@ -92,7 +92,8 @@ restaurants = [
         "description": "Slow-cooked dum biryanis, kebabs and comforting Indian curries.",
         "cuisine": ["Biryani", "Kebabs", "Mughlai"],
         "address": "18 Residency Road, Bengaluru",
-        "coverImage": "/images/restaurant-fallback.svg",
+        "coverImage": "/images/pexels-captain-11236819.jpg",
+        "logoImage": "/images/The%20Biryani%20House.webp",
         "rating": 4.5,
         "deliveryTime": "20-25 min",
         "offers": ["20% off above ₹299", "Free extra raita"],
@@ -103,7 +104,7 @@ restaurants = [
         "description": "Fresh juices, shakes, grilled bites and café-style desserts.",
         "cuisine": ["Beverages", "Cafe", "Continental"],
         "address": "7 Indiranagar 100 Feet Road, Bengaluru",
-        "coverImage": "/images/restaurant-fallback.svg",
+        "coverImage": "/images/fresh%20watermelon%20juice.webp",
         "rating": 4.4,
         "deliveryTime": "15-20 min",
         "offers": ["Buy 1 Get 1 on select juices", "No service fee"],
@@ -262,11 +263,11 @@ spice_menu = [
 
 items = []
 category_images = {
-    "Starters": "/images/starters.svg",
-    "Main Course": "/images/main-course.svg",
-    "Biryani & Rice": "/images/biryani.svg",
-    "Fresh Juices & Beverages": "/images/beverages.svg",
-    "Desserts": "/images/desserts.svg",
+    "Starters": "/images/image-fallback.svg",
+    "Main Course": "/images/image-fallback.svg",
+    "Biryani & Rice": "/images/image-fallback.svg",
+    "Fresh Juices & Beverages": "/images/image-fallback.svg",
+    "Desserts": "/images/image-fallback.svg",
 }
 
 for dish in spice_menu:
@@ -308,18 +309,18 @@ for dish in spice_menu:
     )
 
 secondary_menu = [
-    ("Chicken Dum Biryani", "Long-grain basmati rice and tender chicken.", 289, "Biryani & Rice", False),
-    ("Paneer Dum Biryani", "Aromatic rice, paneer and saffron.", 229, "Biryani & Rice", True),
-    ("Galouti Kebab", "Soft, spiced lamb kebabs with roomali roti.", 270, "Starters", False),
-    ("Tandoori Paneer Tikka", "Charred paneer with peppers and mint.", 230, "Starters", True),
-    ("Nalli Nihari", "Slow-cooked lamb shank in a deep, aromatic gravy.", 340, "Main Course", False),
-    ("Dal Bukhara", "Creamy overnight-cooked black lentils.", 210, "Main Course", True),
-    ("Fresh Lime Soda", "Sweet or salted lime soda.", 80, "Fresh Juices & Beverages", True),
-    ("Kesar Pista Kulfi", "Traditional frozen pistachio and saffron kulfi.", 120, "Desserts", True),
+    ("Chicken Dum Biryani", "Long-grain basmati rice and tender chicken.", 289, "Biryani & Rice", False, "/images/Chicken%20Dum%20Biryani.webp"),
+    ("Paneer Dum Biryani", "Aromatic rice, paneer and saffron.", 229, "Biryani & Rice", True, "/images/Paneer%20Dum%20Biryani.webp"),
+    ("Galouti Kebab", "Soft, spiced lamb kebabs with roomali roti.", 270, "Starters", False, "/images/Galouti%20Kebab.webp"),
+    ("Tandoori Paneer Tikka", "Charred paneer with peppers and mint.", 230, "Starters", True, "/images/Tandoori%20Paneer%20Tikka.webp"),
+    ("Nalli Nihari", "Slow-cooked lamb shank in a deep, aromatic gravy.", 340, "Main Course", False, "/images/Nalli%20Nihari.webp"),
+    ("Dal Bukhara", "Creamy overnight-cooked black lentils.", 210, "Main Course", True, "/images/Dal%20Bukhara.webp"),
+    ("Fresh Lime Soda", "Sweet or salted lime soda.", 80, "Fresh Juices & Beverages", True, "/images/Fresh%20Lime%20Soda.webp"),
+    ("Kesar Pista Kulfi", "Traditional frozen pistachio and saffron kulfi.", 120, "Desserts", True, "/images/Kesar%20Pista%20Kulfi.webp"),
 ]
 
 for restaurant in (biryani_house, urban_grill):
-    for name, description, price, category, is_veg in secondary_menu:
+    for name, description, price, category, is_veg, image in secondary_menu:
         if restaurant is urban_grill and category not in {
             "Fresh Juices & Beverages",
             "Desserts",
@@ -343,7 +344,7 @@ for restaurant in (biryani_house, urban_grill):
                 "price": price,
                 "category": category,
                 "isVeg": is_veg,
-                "image": category_images[category],
+                "image": image or category_images[category],
                 "isAvailable": True,
                 "customizations": customizations,
             }

@@ -3,14 +3,14 @@ export default {
   theme: {
     extend: {
       colors: {
-        brand: "#f97316",
-        fsowOrange: "#ff7d00",
-        fsowBlack: "#1f1f29",
+        brand: "#F97316",
+        fsowOrange: "#F97316",
+        fsowBlack: "#0F172A",
         fsowRed: "#ff1b1c",
         fsowCream: "#f1faee",
         orange: {
-          500: "#ff7d00",
-          600: "#e66f00"
+          500: "#F97316",
+          600: "#EA580C"
         },
         red: {
           50: "#fff1f1",

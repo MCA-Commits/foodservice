@@ -1,5 +1,5 @@
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   Search,
   MapPin,
@@ -8,120 +8,115 @@ import {
   SlidersHorizontal,
   ArrowRight,
   Utensils,
-  Leaf,
   Bike
 } from "lucide-react";
+import {
+  BrowserRouter,
+  Navigate,
+  Route,
+  Routes,
+  useNavigate
+} from "react-router-dom";
+import CartPage from "./pages/CartPage";
+import RestaurantMenu from "./pages/RestaurantMenu";
+import { CartProvider } from "./context/CartContext";
 import "./App.css";
 
-const restaurants = [
-  {
-    id: 1,
-    name: "Paradise Biryani",
-    cuisine: "Biryani",
-    type: "Non-Veg",
-    rating: 4.8,
-    price: 350,
-    time: 25,
-    image: "https://images.unsplash.com/photo-1563379091339-03246963d96c?w=700",
-    offer: "20% OFF"
-  },
-  {
-    id: 2,
-    name: "Pizza Paradise",
-    cuisine: "Pizza",
-    type: "Veg",
-    rating: 4.5,
-    price: 450,
-    time: 30,
-    image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=700",
-    offer: "FREE DELIVERY"
-  },
-  {
-    id: 3,
-    name: "Annapoorna Restaurant",
-    cuisine: "South Indian",
-    type: "Veg",
-    rating: 4.7,
-    price: 200,
-    time: 20,
-    image: "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=700",
-    offer: "15% OFF"
-  },
-  {
-    id: 4,
-    name: "Burger King",
-    cuisine: "Burger",
-    type: "Non-Veg",
-    rating: 4.3,
-    price: 300,
-    time: 35,
-    image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=700",
-    offer: "10% OFF"
-  },
-  {
-    id: 5,
-    name: "Chinese Wok",
-    cuisine: "Chinese",
-    type: "Veg",
-    rating: 4.2,
-    price: 250,
-    time: 40,
-    image: "https://images.unsplash.com/photo-1585032226651-759b368d7246?w=700",
-    offer: "SPECIAL DEAL"
-  },
-  {
-    id: 6,
-    name: "Cream Stone",
-    cuisine: "Desserts",
-    type: "Veg",
-    rating: 4.6,
-    price: 180,
-    time: 20,
-    image: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=700",
-    offer: "BUY 1 GET 1"
-  }
-];
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
 
-const categories = [
-  { name: "All", emoji: "🍽️" },
-  { name: "Biryani", emoji: "🍛" },
-  { name: "Pizza", emoji: "🍕" },
-  { name: "South Indian", emoji: "🥞" },
-  { name: "Burger", emoji: "🍔" },
-  { name: "Chinese", emoji: "🥡" },
-  { name: "Desserts", emoji: "🍨" }
-];
+const cuisineIcons = {
+  Biryani: "🍛",
+  Beverages: "🥤",
+  Cafe: "☕",
+  Continental: "🍽️",
+  Hyderabadi: "🍲",
+  Kebabs: "🍢",
+  Mughlai: "🍛",
+  "North Indian": "🍲"
+};
 
-function App() {
+const deliveryMinutes = (restaurant) => {
+  const times = restaurant.deliveryTime?.match(/\d+/g);
+  return times ? Number(times[times.length - 1]) : 60;
+};
+
+function RestaurantDiscovery() {
+  const navigate = useNavigate();
+  const [restaurants, setRestaurants] = useState([]);
+  const [loadingRestaurants, setLoadingRestaurants] = useState(true);
+  const [restaurantError, setRestaurantError] = useState("");
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
-  const [foodType, setFoodType] = useState("All");
   const [minRating, setMinRating] = useState("0");
   const [maxTime, setMaxTime] = useState("60");
   const [sort, setSort] = useState("relevance");
 
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(`${API_BASE_URL}/api/restaurants`, { signal: controller.signal })
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`Unable to load restaurants (HTTP ${response.status}).`);
+        }
+        return response.json();
+      })
+      .then((data) => {
+        if (!Array.isArray(data.restaurants)) {
+          throw new Error("The restaurant API returned an invalid response.");
+        }
+        setRestaurants(data.restaurants);
+      })
+      .catch((error) => {
+        if (error.name !== "AbortError") {
+          setRestaurantError(error.message);
+        }
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) {
+          setLoadingRestaurants(false);
+        }
+      });
+
+    return () => controller.abort();
+  }, []);
+
+  const cuisines = useMemo(
+    () =>
+      [...new Set(restaurants.flatMap((restaurant) => restaurant.cuisine || []))]
+        .sort((first, second) => first.localeCompare(second)),
+    [restaurants]
+  );
+  const categories = [
+    { name: "All", emoji: "🍽️" },
+    ...cuisines.map((name) => ({
+      name,
+      emoji: cuisineIcons[name] || "🍴"
+    }))
+  ];
+
   const filteredRestaurants = useMemo(() => {
-    let result = restaurants.filter((restaurant) => {
+    const result = restaurants.filter((restaurant) => {
+      const restaurantCuisines = restaurant.cuisine || [];
       const matchesSearch =
         restaurant.name.toLowerCase().includes(search.toLowerCase()) ||
-        restaurant.cuisine.toLowerCase().includes(search.toLowerCase());
+        restaurantCuisines.some((cuisine) =>
+          cuisine.toLowerCase().includes(search.toLowerCase())
+        ) ||
+        restaurant.description?.toLowerCase().includes(search.toLowerCase());
 
       const matchesCategory =
-        category === "All" || restaurant.cuisine === category;
-
-      const matchesType =
-        foodType === "All" || restaurant.type === foodType;
+        category === "All" || restaurantCuisines.includes(category);
 
       const matchesRating =
         restaurant.rating >= Number(minRating);
 
       const matchesTime =
-        restaurant.time <= Number(maxTime);
+        deliveryMinutes(restaurant) <= Number(maxTime);
 
       return (
         matchesSearch &&
         matchesCategory &&
-        matchesType &&
         matchesRating &&
         matchesTime
       );
@@ -130,13 +125,11 @@ function App() {
     if (sort === "rating") {
       result.sort((a, b) => b.rating - a.rating);
     } else if (sort === "delivery") {
-      result.sort((a, b) => a.time - b.time);
-    } else if (sort === "price") {
-      result.sort((a, b) => a.price - b.price);
+      result.sort((a, b) => deliveryMinutes(a) - deliveryMinutes(b));
     }
 
     return result;
-  }, [search, category, foodType, minRating, maxTime, sort]);
+  }, [restaurants, search, category, minRating, maxTime, sort]);
 
   return (
     <div className="app">
@@ -156,7 +149,7 @@ function App() {
 
         <div className="location">
           <MapPin size={17} />
-          <span>Chennai, India</span>
+          <span>Bengaluru, India</span>
         </div>
       </header>
 
@@ -206,8 +199,8 @@ function App() {
 
         <div className="hero-image">
           <img
-            src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=900"
-            alt="Delicious food spread"
+            src="/images/spice-junction-banner.jpg"
+            alt="Spice Junction restaurant"
           />
           <div className="floating-card">
             <span>⭐ 4.9/5</span>
@@ -270,15 +263,6 @@ function App() {
           </div>
 
           <select
-            value={foodType}
-            onChange={(e) => setFoodType(e.target.value)}
-          >
-            <option value="All">All Food</option>
-            <option value="Veg">Pure Veg</option>
-            <option value="Non-Veg">Non-Veg</option>
-          </select>
-
-          <select
             value={minRating}
             onChange={(e) => setMinRating(e.target.value)}
           >
@@ -303,7 +287,6 @@ function App() {
             <option value="relevance">Sort: Relevance</option>
             <option value="rating">Top Rated</option>
             <option value="delivery">Fast Delivery</option>
-            <option value="price">Cost: Low to High</option>
           </select>
 
           <button
@@ -311,7 +294,6 @@ function App() {
             onClick={() => {
               setSearch("");
               setCategory("All");
-              setFoodType("All");
               setMinRating("0");
               setMaxTime("60");
               setSort("relevance");
@@ -323,12 +305,41 @@ function App() {
 
         {/* Restaurant Cards */}
         <div className="restaurant-grid">
-          {filteredRestaurants.length > 0 ? (
+          {loadingRestaurants ? (
+            <div className="empty-state">
+              <p>Loading restaurants…</p>
+            </div>
+          ) : restaurantError ? (
+            <div className="empty-state">
+              <h3>Restaurants could not be loaded</h3>
+              <p>{restaurantError}</p>
+            </div>
+          ) : filteredRestaurants.length > 0 ? (
             filteredRestaurants.map((restaurant) => (
-              <article className="restaurant-card" key={restaurant.id}>
+              <article className="restaurant-card" key={restaurant._id}>
                 <div className="restaurant-image">
-                  <img src={restaurant.image} alt={restaurant.name} />
-                  <span className="offer-tag">{restaurant.offer}</span>
+                  <img
+                    src={restaurant.coverImage || "/images/image-fallback.svg"}
+                    alt={restaurant.name}
+                    onError={(event) => {
+                      event.currentTarget.onerror = null;
+                      event.currentTarget.src = "/images/image-fallback.svg";
+                    }}
+                  />
+                  {restaurant.logoImage && (
+                    <img
+                      src={restaurant.logoImage}
+                      alt={`${restaurant.name} logo`}
+                      className="absolute right-3 top-3 h-16 w-16 rounded-lg border border-zinc-200 bg-white p-1 object-contain shadow-sm"
+                      onError={(event) => {
+                        event.currentTarget.onerror = null;
+                        event.currentTarget.hidden = true;
+                      }}
+                    />
+                  )}
+                  {restaurant.offers?.[0] && (
+                    <span className="offer-tag">{restaurant.offers[0]}</span>
+                  )}
                 </div>
 
                 <div className="restaurant-info">
@@ -341,20 +352,25 @@ function App() {
                   </div>
 
                   <p className="cuisine">
-                    {restaurant.cuisine} • {restaurant.type}
+                    {(restaurant.cuisine || []).join(" • ")}
                   </p>
 
                   <div className="restaurant-details">
                     <span>
-                      <Clock size={15} /> {restaurant.time} mins
+                      <Clock size={15} /> {restaurant.deliveryTime}
                     </span>
-                    <span>₹{restaurant.price} for two</span>
+                    <span>
+                      <MapPin size={14} /> {restaurant.address}
+                    </span>
                   </div>
 
-                  <div className="delivery-label">
-                    <Leaf size={14} />
-                    Freshly prepared
-                  </div>
+                  <button
+                    type="button"
+                    className="view-menu-button"
+                    onClick={() => navigate(`/restaurant/${restaurant._id}`)}
+                  >
+                    Explore menu <ArrowRight size={16} />
+                  </button>
                 </div>
               </article>
             ))
@@ -366,7 +382,6 @@ function App() {
               <button onClick={() => {
                 setSearch("");
                 setCategory("All");
-                setFoodType("All");
                 setMinRating("0");
                 setMaxTime("60");
               }}>
@@ -387,6 +402,21 @@ function App() {
       </footer>
 
     </div>
+  );
+}
+
+function App() {
+  return (
+    <CartProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<RestaurantDiscovery />} />
+          <Route path="/restaurant/:id" element={<RestaurantMenu />} />
+          <Route path="/cart" element={<CartPage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </BrowserRouter>
+    </CartProvider>
   );
 }
 

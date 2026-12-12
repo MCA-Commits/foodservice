@@ -11,6 +11,7 @@ export default function Navbar() {
       <div className="mx-auto flex h-16 w-full max-w-[1280px] items-center justify-between px-4 sm:px-6">
         <button
           type="button"
+          onClick={() => navigate("/")}
           className="flex items-center gap-2"
           aria-label="FSOW home"
         >
