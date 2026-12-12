@@ -1,0 +1,28 @@
+{
+  "name": "foodservice",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "FSOW cart, coupons and checkout module",
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"vite\"",
+    "server": "node --watch server/index.js",
+    "build": "vite build",
+    "start": "node server/index.js",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "lucide-react": "^1.90.0",
+    "mongoose": "^8.12.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^9.1.2",
+    "vite": "^8.4.2"
+  }
+}
