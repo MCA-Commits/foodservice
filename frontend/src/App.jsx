@@ -11,6 +11,7 @@ import {
   Leaf,
   Bike
 } from "lucide-react";
+import OrdersDashboard from "./modules/orders/pages/OrdersDashboard";
 import "./App.css";
 
 const restaurants = [
@@ -93,6 +94,7 @@ const categories = [
 ];
 
 function App() {
+  const [activeView, setActiveView] = useState("home");
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
   const [foodType, setFoodType] = useState("All");
@@ -143,15 +145,38 @@ function App() {
 
       {/* Navigation */}
       <header className="navbar">
-        <a href="#" className="logo">
+        <a href="#" className="logo" onClick={() => setActiveView("home")}>
           <span className="logo-icon">🍴</span>
           FSOW<span className="logo-dot">.</span>
         </a>
 
         <nav className="nav-links">
-          <a href="#home" className="active">Home</a>
-          <a href="#categories">Categories</a>
-          <a href="#restaurants">Restaurants</a>
+          <a
+            href="#home"
+            className={activeView === "home" ? "active" : ""}
+            onClick={() => setActiveView("home")}
+          >
+            Home
+          </a>
+          <a
+            href="#categories"
+            onClick={() => setActiveView("home")}
+          >
+            Categories
+          </a>
+          <a
+            href="#restaurants"
+            onClick={() => setActiveView("home")}
+          >
+            Restaurants
+          </a>
+          <button
+            type="button"
+            className={`nav-btn ${activeView === "orders" ? "active" : ""}`}
+            onClick={() => setActiveView("orders")}
+          >
+            My Orders
+          </button>
         </nav>
 
         <div className="location">
@@ -160,6 +185,10 @@ function App() {
         </div>
       </header>
 
+      {activeView === "orders" ? (
+        <OrdersDashboard onBackToHome={() => setActiveView("home")} />
+      ) : (
+        <>
       {/* Hero Section */}
       <section className="hero" id="home">
         <div className="hero-content">
@@ -376,6 +405,8 @@ function App() {
           )}
         </div>
       </section>
+        </>
+      )}
 
       {/* Footer */}
       <footer className="footer">
