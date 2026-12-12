@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 * { box-sizing: border-box; }
 body { margin: 0; font-family: Arial, sans-serif; background: #f4f4f4; }
 .page { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
@@ -9,3 +10,15 @@ button:disabled { opacity: .6; cursor: not-allowed; }
 .error { color: #c00; font-size: 14px; margin: 6px 0 0; }
 .link { text-align: center; font-size: 14px; }
 .link a { color: #e23744; }
+=======
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+}
+>>>>>>> 1e2a3c9bd8853e36d3e19e8279e18e670ae65df1
