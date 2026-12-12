@@ -1,23 +1,3 @@
-<<<<<<< HEAD
-import { Routes, Route, Navigate } from 'react-router-dom';
-import Login from './pages/Login.jsx';
-import Register from './pages/Register.jsx';
-import Dashboard from './pages/Dashboard.jsx';
-
-const Private = ({ children }) =>
-  localStorage.getItem('token') ? children : <Navigate to="/login" replace />;
-
-export default function App() {
-  return (
-    <Routes>
-      <Route path="/login" element={<Login />} />
-      <Route path="/register" element={<Register />} />
-      <Route path="/dashboard" element={<Private><Dashboard /></Private>} />
-      <Route path="*" element={<Navigate to="/login" replace />} />
-    </Routes>
-  );
-}
-=======
 
 import { useMemo, useState } from "react";
 import {
@@ -411,4 +391,3 @@ function App() {
 }
 
 export default App;
->>>>>>> 1e2a3c9bd8853e36d3e19e8279e18e670ae65df1

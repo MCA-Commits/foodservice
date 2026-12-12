@@ -1,11 +1,6 @@
 node_modules/
-<<<<<<< HEAD
-.env
-dist/
-=======
 **/node_modules/
 dist/
 **/dist/
 .env
 .env.*
->>>>>>> 1e2a3c9bd8853e36d3e19e8279e18e670ae65df1

@@ -1,19 +1,8 @@
 {
-<<<<<<< HEAD
-  "name": "auth-app",
-  "version": "1.0.0",
-  "scripts": {
-    "install-all": "npm install && npm --prefix backend install && npm --prefix frontend install",
-    "dev": "concurrently -n BACKEND,FRONTEND -c green,cyan \"npm --prefix backend run dev\" \"npm --prefix frontend run dev\""
-  },
-  "devDependencies": {
-    "concurrently": "^8.2.2"
-=======
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
     "lucide-react": "^1.90.0",
     "react-router-dom": "^7.18.7",
     "tailwindcss": "^4.3.5"
->>>>>>> 1e2a3c9bd8853e36d3e19e8279e18e670ae65df1
   }
 }
