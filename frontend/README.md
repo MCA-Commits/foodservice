@@ -40,8 +40,8 @@ Run from the repository root (`foodservice`):
 
 ```bash
 git status
-git pull origin feature-login-register
+git pull origin sarath-login-register
 git add frontend/
 git commit -m "Update modern login and register frontend"
-git push -u origin feature-login-register
+git push -u origin sarath-login-register
 ```
