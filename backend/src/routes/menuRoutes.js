@@ -5,6 +5,15 @@ import MenuItem from "../models/MenuItem.js";
 
 const router = express.Router();
 
+router.get("/api/restaurants", async (_req, res, next) => {
+  try {
+    const restaurants = await Restaurant.find({}).sort({ createdAt: -1 }).lean();
+    return res.json({ restaurants });
+  } catch (error) {
+    return next(error);
+  }
+});
+
 // Returns the restaurant and all available menu items grouped by category.
 router.get("/api/restaurants/:id/menu", async (req, res, next) => {
   try {
