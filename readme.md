@@ -286,11 +286,33 @@ A unified codebase supports three distinct user experiences—**Customer**, **Re
 | Styling                | Tailwind CSS                               |
 | Routing                | React Router (`react-router-dom`)          |
 | State Management       | React Context API (`AuthContext`, `CartContext`) |
-| Backend & Database     | Firebase (Firestore & Authentication) / Supabase |
+| Backend & Database     | Node.js / Express, MongoDB                 |
 | Icons                  | Lucide React (`lucide-react`)              |
 | Version Control        | Git and GitHub Organization                |
 | Development IDE        | Google Antigravity / VS Code               |
 | Deployment             | Vercel / Netlify                           |
+
+## Running the integrated application
+
+The customer storefront and checkout live in `frontend/`; the API that serves
+restaurants, menus, carts, coupons, addresses, and orders runs from
+`backend/src/server.js`.
+
+```sh
+npm ci
+npm ci --prefix frontend
+npm ci --prefix backend
+```
+
+Copy `.env.example` to `.env`, ensure MongoDB is available, then seed menu data
+and start both services:
+
+```sh
+node backend/src/seed.js
+npm run dev
+```
+
+Run `npm run build` to build the integrated `frontend/` application.
 
 ---
 

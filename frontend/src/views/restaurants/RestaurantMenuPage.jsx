@@ -1,111 +1,43 @@
-import { useEffect, useMemo, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
-import { Clock3, MapPin, Minus, Plus, Search, ShoppingBag, Star } from "lucide-react";
-import DishCustomizationModal from "../components/DishCustomizationModal";
-import { DietaryBadge } from "../components/DietaryBadge";
-import Navbar from "../components/Navbar";
-import { useCart } from "../context/CartContext";
+import {
+  Clock3,
+  MapPin,
+  Minus,
+  Plus,
+  Search,
+  ShoppingBag,
+  Star,
+} from "lucide-react";
+import { useRestaurantMenuController } from "../../controllers/useRestaurantMenuController";
+import { DietaryBadge } from "../shared/DietaryBadge";
+import DishCustomizationModal from "../shared/DishCustomizationModal";
+import Navbar from "../shared/Navbar";
 
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
+export default function RestaurantMenuPage() {
+  const {
+    navigate,
+    restaurant,
+    categories,
+    filteredMenu,
+    search,
+    setSearch,
+    dietaryFilter,
+    setDietaryFilter,
+    activeCategory,
+    selectedDish,
+    setSelectedDish,
+    loading,
+    error,
+    totalItems,
+    totalPrice,
+    quickJump,
+    getDishCartItem,
+    addBaseDish,
+    addCustomizedDish,
+    updateQuantity,
+  } = useRestaurantMenuController();
 
-export default function RestaurantMenu() {
-  const { id } = useParams();
-  const navigate = useNavigate();
-  const [restaurant, setRestaurant] = useState(null);
-  const [menu, setMenu] = useState({});
-  const [categories, setCategories] = useState([]);
-  const [search, setSearch] = useState("");
-  const [dietaryFilter, setDietaryFilter] = useState("all");
-  const [activeCategory, setActiveCategory] = useState("");
-  const [selectedDish, setSelectedDish] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-  const { items, addItem, updateQuantity, totalItems, totalPrice } = useCart();
   const fallbackImage = "/images/image-fallback.svg";
   const fallbackRestaurantImage = "/images/image-fallback.svg";
-
-  useEffect(() => {
-    let active = true;
-    setLoading(true);
-    setError("");
-
-    fetch(`${API_BASE_URL}/api/restaurants/${id}/menu`)
-      .then(async (response) => {
-        const data = await response.json();
-        if (!response.ok) {
-          throw new Error(
-            data.error || `Unable to load restaurant menu (HTTP ${response.status}).`
-          );
-        }
-        return data;
-      })
-      .then((data) => {
-        if (!active) return;
-        setRestaurant(data.restaurant);
-        setMenu(data.menu);
-        setCategories(data.categories);
-        setActiveCategory(data.categories[0] || "");
-      })
-      .catch((requestError) => {
-        if (!active) return;
-        setError(requestError.message || "Unable to load this restaurant menu.");
-      })
-      .finally(() => active && setLoading(false));
-
-    return () => {
-      active = false;
-    };
-  }, [id]);
-
-  const filteredMenu = useMemo(() => {
-    const query = search.trim().toLowerCase();
-    return Object.fromEntries(
-      Object.entries(menu).map(([category, dishes]) => [
-        category,
-        dishes.filter(
-          (dish) =>
-            (dietaryFilter === "all" ||
-              (dietaryFilter === "veg"
-                ? dish.isVeg === true
-                : dish.isVeg === false)) &&
-            (!query ||
-              dish.name.toLowerCase().includes(query) ||
-              dish.description?.toLowerCase().includes(query))
-        )
-      ])
-    );
-  }, [menu, search, dietaryFilter]);
-
-  const quickJump = (category) => {
-    setActiveCategory(category);
-    document
-      .getElementById(`category-${category.replace(/\s+/g, "-")}`)
-      ?.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
-
-  const getDishCartItem = (dish) =>
-    items.find(
-      (item) =>
-        item.id === dish._id &&
-        item.portionSize === "Regular" &&
-        item.spiceLevel === "" &&
-        item.addOns.length === 0
-    );
-
-  const addBaseDish = (dish) => {
-    addItem({
-      id: dish._id,
-      name: dish.name,
-      image: dish.image,
-      isVeg: dish.isVeg,
-      portionSize: "Regular",
-      spiceLevel: "",
-      addOns: [],
-      quantity: 1,
-      unitPrice: dish.price
-    });
-  };
 
   if (loading) {
     return (
@@ -125,7 +57,7 @@ export default function RestaurantMenu() {
         <div className="rounded-xl border border-zinc-200 bg-white p-8 text-center shadow-sm">
           <p className="font-semibold text-zinc-950">{error}</p>
           <p className="mt-2 text-sm text-zinc-600">
-            Run the Python seed and confirm MongoDB is available.
+            Run the seed script and confirm MongoDB is available.
           </p>
         </div>
       </main>
@@ -400,11 +332,11 @@ export default function RestaurantMenu() {
       {selectedDish && (
         <DishCustomizationModal
           dish={selectedDish}
+          restaurant={restaurant}
           onClose={() => setSelectedDish(null)}
-          onAdd={addItem}
+          onAdd={addCustomizedDish}
         />
       )}
     </main>
   );
 }
-

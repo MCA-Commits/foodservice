@@ -1,8 +1,6 @@
 export function DietaryBadge({ isVeg, size = "md" }) {
-  const sizeClasses =
-    size === "sm" ? "h-4 w-4" : "h-5 w-5";
-  const innerSize =
-    size === "sm" ? "h-1.5 w-1.5" : "h-2.5 w-2.5";
+  const sizeClasses = size === "sm" ? "h-4 w-4" : "h-5 w-5";
+  const innerSize = size === "sm" ? "h-1.5 w-1.5" : "h-2.5 w-2.5";
 
   return (
     <span
@@ -13,9 +11,7 @@ export function DietaryBadge({ isVeg, size = "md" }) {
       aria-label={isVeg ? "Vegetarian" : "Non-vegetarian"}
     >
       {isVeg ? (
-        <span
-          className={`rounded-full bg-green-700 ${innerSize}`}
-        />
+        <span className={`rounded-full bg-green-700 ${innerSize}`} />
       ) : (
         <span
           className={`block bg-[#8B1A1A] ${innerSize}`}
@@ -25,4 +21,3 @@ export function DietaryBadge({ isVeg, size = "md" }) {
     </span>
   );
 }
-

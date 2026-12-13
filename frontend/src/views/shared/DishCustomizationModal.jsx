@@ -2,11 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Minus, Plus, X } from "lucide-react";
 import { DietaryBadge } from "./DietaryBadge";
 
-export default function DishCustomizationModal({
-  dish,
-  onClose,
-  onAdd
-}) {
+export default function DishCustomizationModal({ dish, restaurant, onClose, onAdd }) {
   const customizations = dish?.customizations || {};
   const portions = customizations.portionSizes || [];
   const spices = customizations.spiceLevels || [];
@@ -47,13 +43,18 @@ export default function DishCustomizationModal({
     onAdd({
       id: dish._id,
       name: dish.name,
+      description: dish.description,
       image: dish.image,
       isVeg: dish.isVeg,
+      restaurantName: restaurant?.name || "",
+      restaurantCuisine: (restaurant?.cuisine || []).join(" • "),
+      restaurantArea: restaurant?.address || "",
+      restaurantImage: restaurant?.coverImage || restaurant?.logoImage || "",
       portionSize: portion?.name || "Regular",
       spiceLevel,
       addOns: selectedAddOns,
       quantity,
-      unitPrice
+      unitPrice,
     });
   };
 
@@ -219,4 +220,3 @@ export default function DishCustomizationModal({
     </div>
   );
 }
-
