@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import {
   BrowserRouter,
+  Link,
   Navigate,
   Route,
   Routes,
@@ -22,6 +23,7 @@ import CheckoutPage from "./pages/CheckoutPage";
 import RestaurantMenu from "./pages/RestaurantMenu";
 import { CartProvider } from "./context/CartContext";
 import OrdersDashboard from "./modules/orders/pages/OrdersDashboard";
+import RestaurantAdminDashboard from "./modules/restaurant-admin/RestaurantAdminDashboard";
 import "./App.css";
 
 const API_BASE_URL =
@@ -160,6 +162,7 @@ function RestaurantDiscovery() {
           >
             My Orders
           </button>
+          <Link to="/partner">Partner portal</Link>
         </nav>
 
         <div className="location">
@@ -430,6 +433,7 @@ function App() {
           <Route path="/cart" element={<CartPage />} />
           <Route path="/checkout" element={<CheckoutPage />} />
           <Route path="/orders" element={<OrdersDashboard />} />
+          <Route path="/partner" element={<RestaurantAdminDashboard />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </BrowserRouter>
