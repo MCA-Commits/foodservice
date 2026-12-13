@@ -99,6 +99,23 @@ function App() {
   const [minRating, setMinRating] = useState("0");
   const [maxTime, setMaxTime] = useState("60");
   const [sort, setSort] = useState("relevance");
+  const [session, setSession] = useState(() => {
+    try {
+      const saved = localStorage.getItem("fsowSession");
+      return saved ? JSON.parse(saved) : null;
+    } catch {
+      return null;
+    }
+  });
+
+  const handleLogout = () => {
+    try {
+      localStorage.removeItem("fsowSession");
+    } catch {
+      // Ignore storage error
+    }
+    setSession(null);
+  };
 
   const filteredRestaurants = useMemo(() => {
     let result = restaurants.filter((restaurant) => {
@@ -154,9 +171,25 @@ function App() {
           <a href="#restaurants">Restaurants</a>
         </nav>
 
-        <div className="location">
-          <MapPin size={17} />
-          <span>Chennai, India</span>
+        <div className="nav-right">
+          <div className="location">
+            <MapPin size={17} />
+            <span>Chennai, India</span>
+          </div>
+
+          {session?.name ? (
+            <div className="nav-auth">
+              <span className="nav-user-pill">Hi, {session.name}</span>
+              <button type="button" className="nav-logout-btn" onClick={handleLogout}>
+                Sign Out
+              </button>
+            </div>
+          ) : (
+            <div className="nav-auth">
+              <a href="/login.html" className="nav-auth-login">Login</a>
+              <a href="/register.html" className="nav-auth-register">Register</a>
+            </div>
+          )}
         </div>
       </header>
 

@@ -74,6 +74,12 @@ a {
   color: #ff5722;
 }
 
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
 .location {
   display: flex;
   align-items: center;
@@ -84,6 +90,65 @@ a {
 }
 
 .location svg {
+  color: #ff5722;
+}
+
+.nav-auth {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-auth-login,
+.nav-auth-register,
+.nav-logout-btn {
+  padding: 9px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  transition: all 0.18s ease;
+}
+
+.nav-auth-login {
+  color: #292929;
+  border: 1.5px solid #e6dfd8;
+  background: #fff;
+}
+
+.nav-auth-login:hover {
+  border-color: #ff5722;
+  color: #ff5722;
+}
+
+.nav-auth-register {
+  color: #fff;
+  background: #ff5722;
+  border: 1.5px solid #ff5722;
+}
+
+.nav-auth-register:hover {
+  background: #e64a19;
+  border-color: #e64a19;
+}
+
+.nav-user-pill {
+  font-size: 13px;
+  font-weight: 700;
+  color: #292929;
+  background: #fff2ec;
+  border: 1px solid #ffd8c7;
+  padding: 7px 12px;
+  border-radius: 999px;
+}
+
+.nav-logout-btn {
+  border: 1.5px solid #e6dfd8;
+  background: #fff;
+  color: #555;
+}
+
+.nav-logout-btn:hover {
+  border-color: #ff5722;
   color: #ff5722;
 }
 
@@ -526,6 +591,11 @@ a {
     width: 100%;
     justify-content: space-between;
     gap: 10px;
+  }
+
+  .nav-right {
+    gap: 10px;
+    flex-wrap: wrap;
   }
 
   .location {
