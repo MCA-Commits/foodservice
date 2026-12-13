@@ -440,3 +440,25 @@ It streamlines restaurant discovery, dish customization, transparent checkout, a
   <strong>FSOW — Food Service on the Web</strong><br>
   <em>Crave It. Order It. Track It.</em>
 </p>
+
+## Public Deployment (Render + MongoDB Atlas)
+
+The root `render.yaml` defines a Render Blueprint with a static frontend and a
+Python API. The frontend receives the deployed API URL from Render. The API
+requires a MongoDB Atlas connection string; do not commit it to the repository.
+
+1. Create a MongoDB Atlas database and database user. Configure Atlas network
+   access so the Render API can connect.
+2. In Render, create a new Blueprint from this repository and deploy the
+   `render.yaml` services.
+3. Enter the Atlas connection string when Render prompts for `MONGODB_URI`.
+   Include the database name, for example `fsow_db`, in the URI.
+4. If you change the frontend service name or custom domain, update
+   `CORS_ORIGINS` on the API service to the frontend's HTTPS origin.
+5. To load the demo restaurants, set `MONGODB_URI` in the ignored
+   `backend/.env` file to the Atlas URI and run `python seed.py` from the
+   `backend` directory against a new, empty database only. This script deletes
+   existing restaurant and menu-item records before inserting its demo data.
+
+The local development commands and `.env.example` files continue to use local
+MongoDB and localhost URLs.
