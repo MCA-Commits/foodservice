@@ -1,5 +1,5 @@
-import { useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useEffect, useMemo, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import {
   ArrowLeft,
   CheckCircle2,
@@ -24,15 +24,110 @@ import InvoiceModal from "../components/InvoiceModal";
 import ReviewModal from "../components/ReviewModal";
 import "../orders.css";
 
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || "http://localhost:5000";
+
+function toDashboardOrder(order) {
+  const address = order.address || {};
+  const taxableSubtotal = Math.max(0, order.subtotal - order.discount);
+  const paymentLabels = {
+    upi: "UPI",
+    card: "Credit / Debit Card",
+    netbanking: "Net Banking",
+    cod: "Cash on Delivery"
+  };
+  const items = (order.items || []).map((item, index) => ({
+    id: `${order.orderId}-${item.menuItemId || index}`,
+    name: item.name,
+    isVeg: item.isVeg,
+    quantity: item.quantity,
+    portion: item.portionSize || "Regular",
+    basePrice: item.price,
+    addons: (item.addOns || []).map((name) => ({ name, price: 0 }))
+  }));
+
+  return {
+    id: order.orderId,
+    status: String(order.status || "placed").replace(/-/g, "_").replace(/ /g, "_"),
+    etaMinutes: order.status === "preparing" ? 20 : 32,
+    placedAt: order.createdAt
+      ? new Date(order.createdAt).toLocaleString("en-IN")
+      : "Just now",
+    deliveredAt: order.status === "delivered" ? "Delivered" : null,
+    restaurantName: order.restaurantName || "FSOW Restaurant",
+    restaurantCuisine: order.restaurantCuisine || "",
+    restaurantArea: order.restaurantArea || address.city || "",
+    restaurantImage: order.restaurantImage || "/images/image-fallback.svg",
+    deliveryAddress: [
+      address.line1,
+      address.line2,
+      [address.city, address.state, address.postalCode].filter(Boolean).join(", ")
+    ].filter(Boolean).join(", "),
+    paymentMethod: paymentLabels[order.paymentMethod] || order.paymentMethod,
+    deliveryPartner: null,
+    promoCode: order.couponCode || "",
+    promoDiscount: order.discount || 0,
+    packagingFee: 0,
+    deliveryFee: order.deliveryFee || 0,
+    gstRate: taxableSubtotal > 0 ? order.gst / taxableSubtotal : 0.05,
+    items,
+    review: null
+  };
+}
+
 function OrdersDashboard({ onBackToHome }) {
   const navigate = useNavigate();
-  const { addItem } = useCart();
+  const location = useLocation();
+  const { addItem, userId } = useCart();
   const [orders, setOrders] = useState(initialMockOrders);
   const [activeTab, setActiveTab] = useState("active");
   const [sessionCompletedIds, setSessionCompletedIds] = useState([]);
   const [invoiceOrderId, setInvoiceOrderId] = useState(null);
   const [reviewOrderId, setReviewOrderId] = useState(null);
   const [toastMessage, setToastMessage] = useState("");
+  const [dismissedOrderId, setDismissedOrderId] = useState("");
+  const [ordersError, setOrdersError] = useState("");
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(`${API_BASE_URL}/api/orders`, {
+      headers: { "x-user-id": userId },
+      signal: controller.signal
+    })
+      .then(async (response) => {
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          throw new Error(data.message || `Unable to load orders (HTTP ${response.status}).`);
+        }
+        return data;
+      })
+      .then((data) => {
+        if (!Array.isArray(data)) {
+          throw new Error("The orders API returned an invalid response.");
+        }
+        const serverOrders = data.map(toDashboardOrder);
+        const serverOrderIds = new Set(serverOrders.map((order) => order.id));
+        setOrders((current) => [
+          ...serverOrders.map((order) => ({
+            ...order,
+            review: current.find((saved) => saved.id === order.id)?.review || null
+          })),
+          ...current.filter((order) => !serverOrderIds.has(order.id))
+        ]);
+      })
+      .catch((error) => {
+        if (error.name !== "AbortError") setOrdersError(error.message);
+      });
+
+    return () => controller.abort();
+  }, [userId]);
+
+  const displayedToastMessage = toastMessage ||
+    (location.state?.newOrderId !== dismissedOrderId
+      ? location.state?.newOrderId
+        ? `Order ${location.state.newOrderId} placed successfully.`
+        : ""
+      : "");
 
   const activeOrders = useMemo(
     () =>
@@ -126,6 +221,10 @@ function OrdersDashboard({ onBackToHome }) {
         id: item.id,
         name: item.name,
         image: item.image || sourceOrder.restaurantImage,
+        restaurantName: sourceOrder.restaurantName,
+        restaurantCuisine: sourceOrder.restaurantCuisine,
+        restaurantArea: sourceOrder.restaurantArea,
+        restaurantImage: sourceOrder.restaurantImage,
         isVeg: Boolean(item.isVeg),
         portionSize: item.portion || "Regular",
         spiceLevel: item.spiceLevel || "",
@@ -207,16 +306,30 @@ function OrdersDashboard({ onBackToHome }) {
           </button>
         </div>
 
-        {toastMessage && (
+        {ordersError && (
+          <p
+            role="alert"
+            className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800"
+          >
+            Saved orders could not be refreshed: {ordersError}
+          </p>
+        )}
+
+        {displayedToastMessage && (
           <div className="orders-toast" role="status">
             <div className="orders-toast-left">
               <CheckCircle2 size={18} />
-              <span>{toastMessage}</span>
+              <span>{displayedToastMessage}</span>
             </div>
             <button
               type="button"
               className="orders-toast-close"
-              onClick={() => setToastMessage("")}
+              onClick={() => {
+                setToastMessage("");
+                if (location.state?.newOrderId) {
+                  setDismissedOrderId(location.state.newOrderId);
+                }
+              }}
             >
               Dismiss
             </button>

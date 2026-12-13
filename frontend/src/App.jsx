@@ -18,6 +18,7 @@ import {
   useNavigate
 } from "react-router-dom";
 import CartPage from "./pages/CartPage";
+import CheckoutPage from "./pages/CheckoutPage";
 import RestaurantMenu from "./pages/RestaurantMenu";
 import { CartProvider } from "./context/CartContext";
 import OrdersDashboard from "./modules/orders/pages/OrdersDashboard";
@@ -427,6 +428,7 @@ function App() {
           <Route path="/" element={<RestaurantDiscovery />} />
           <Route path="/restaurant/:id" element={<RestaurantMenu />} />
           <Route path="/cart" element={<CartPage />} />
+          <Route path="/checkout" element={<CheckoutPage />} />
           <Route path="/orders" element={<OrdersDashboard />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

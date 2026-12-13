@@ -97,8 +97,13 @@ export default function RestaurantMenu() {
     addItem({
       id: dish._id,
       name: dish.name,
+      description: dish.description,
       image: dish.image,
       isVeg: dish.isVeg,
+      restaurantName: restaurant.name,
+      restaurantCuisine: (restaurant.cuisine || []).join(" • "),
+      restaurantArea: restaurant.address || "",
+      restaurantImage: restaurant.coverImage || restaurant.logoImage || "",
       portionSize: "Regular",
       spiceLevel: "",
       addOns: [],
@@ -400,6 +405,7 @@ export default function RestaurantMenu() {
       {selectedDish && (
         <DishCustomizationModal
           dish={selectedDish}
+          restaurant={restaurant}
           onClose={() => setSelectedDish(null)}
           onAdd={addItem}
         />

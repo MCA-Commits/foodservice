@@ -6,8 +6,17 @@ import { useCart } from "../context/CartContext";
 
 export default function CartPage() {
   const navigate = useNavigate();
-  const { items, updateQuantity, clearCart, totalItems, totalPrice } =
-    useCart();
+  const {
+    items,
+    instructions,
+    updateInstructions,
+    updateQuantity,
+    removeItem,
+    clearCart,
+    syncError,
+    totalItems,
+    totalPrice
+  } = useCart();
 
   return (
     <main className="min-h-screen bg-white text-zinc-950">
@@ -41,6 +50,15 @@ export default function CartPage() {
           )}
         </div>
 
+        {syncError && (
+          <p
+            role="status"
+            className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800"
+          >
+            Cart is saved on this device, but server sync failed: {syncError}
+          </p>
+        )}
+
         {items.length === 0 ? (
           <div className="grid min-h-72 place-items-center rounded-xl border border-zinc-200 bg-white text-center">
             <div>
@@ -59,43 +77,58 @@ export default function CartPage() {
             </div>
           </div>
         ) : (
-          <div className="grid gap-5 lg:grid-cols-[1fr_280px]">
-            <div className="space-y-3">
+          <div className="grid gap-5 lg:grid-cols-[1fr_300px]">
+            <div className="space-y-4">
+              <div className="space-y-3">
               {items.map((item) => (
                 <article
                   key={`${item.id}-${item.portionSize}-${item.spiceLevel}-${item.addOns.join("-")}`}
-                  className="grid grid-cols-[1fr_112px] gap-4 rounded-xl border border-zinc-200 bg-white p-4"
+                  className="grid grid-cols-[1fr_96px] gap-4 rounded-xl border border-zinc-200 bg-white p-4 sm:grid-cols-[1fr_112px]"
                 >
-                  <div>
+                  <div className="min-w-0">
                     <div className="flex items-center gap-2">
                       <DietaryBadge isVeg={item.isVeg} />
-                      <h2 className="font-bold">{item.name}</h2>
+                      <h2 className="truncate font-bold">{item.name}</h2>
                     </div>
+                    {item.description && (
+                      <p className="mt-2 line-clamp-2 text-sm text-zinc-600">
+                        {item.description}
+                      </p>
+                    )}
                     <p className="mt-2 text-xs text-zinc-500">
                       {[item.portionSize, item.spiceLevel, ...item.addOns]
                         .filter(Boolean)
                         .join(" • ") || "Standard"}
                     </p>
                     <p className="mt-2 font-bold">₹{item.unitPrice}</p>
-                    <div className="mt-3 inline-flex items-center rounded-xl border border-orange-500">
+                    <div className="mt-3 flex items-center gap-3">
+                      <div className="inline-flex items-center rounded-xl border border-orange-500">
+                        <button
+                          type="button"
+                          onClick={() => updateQuantity(item, item.quantity - 1)}
+                          className="grid h-9 w-9 place-items-center text-orange-500"
+                          aria-label={`Decrease ${item.name}`}
+                        >
+                          {item.quantity === 1 ? <Trash2 size={15} /> : <Minus size={15} />}
+                        </button>
+                        <span className="min-w-7 text-center text-sm font-bold">
+                          {item.quantity}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => updateQuantity(item, item.quantity + 1)}
+                          className="grid h-9 w-9 place-items-center text-orange-500"
+                          aria-label={`Increase ${item.name}`}
+                        >
+                          <Plus size={15} />
+                        </button>
+                      </div>
                       <button
                         type="button"
-                        onClick={() => updateQuantity(item, item.quantity - 1)}
-                        className="grid h-9 w-9 place-items-center text-orange-500"
-                        aria-label={`Decrease ${item.name}`}
+                        onClick={() => removeItem(item)}
+                        className="text-xs font-semibold text-zinc-500 hover:text-red-600"
                       >
-                        <Minus size={15} />
-                      </button>
-                      <span className="min-w-7 text-center text-sm font-bold">
-                        {item.quantity}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => updateQuantity(item, item.quantity + 1)}
-                        className="grid h-9 w-9 place-items-center text-orange-500"
-                        aria-label={`Increase ${item.name}`}
-                      >
-                        <Plus size={15} />
+                        Remove
                       </button>
                     </div>
                   </div>
@@ -108,6 +141,28 @@ export default function CartPage() {
                   )}
                 </article>
               ))}
+              </div>
+
+              <div className="rounded-xl border border-zinc-200 bg-white p-4">
+                <label
+                  htmlFor="cart-instructions"
+                  className="font-semibold text-zinc-950"
+                >
+                  Cooking instructions
+                </label>
+                <p className="mt-1 text-sm text-zinc-500">
+                  Let the restaurant know about preferences or utensils.
+                </p>
+                <textarea
+                  id="cart-instructions"
+                  value={instructions}
+                  onChange={(event) => updateInstructions(event.target.value)}
+                  rows={3}
+                  maxLength={500}
+                  placeholder="Example: Less spicy, no cutlery"
+                  className="mt-3 w-full resize-y rounded-xl border border-zinc-300 px-3 py-2 text-sm outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100"
+                />
+              </div>
             </div>
 
             <aside className="h-fit rounded-xl bg-zinc-950 p-5 text-white">
@@ -122,6 +177,7 @@ export default function CartPage() {
               </div>
               <button
                 type="button"
+                onClick={() => navigate("/checkout")}
                 className="mt-5 w-full rounded-xl bg-orange-500 px-4 py-3 font-semibold text-white hover:bg-orange-600"
               >
                 Proceed to checkout

@@ -2,6 +2,7 @@ import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import mongoose from "mongoose";
+import checkoutRoutes, { seedDefaultCoupons } from "./routes/checkoutRoutes.js";
 import menuRoutes from "./routes/menuRoutes.js";
 
 const app = express();
@@ -16,6 +17,7 @@ const allowedOrigins = (
 app.use(cors({ origin: allowedOrigins }));
 app.use(express.json());
 app.use(menuRoutes);
+app.use(checkoutRoutes);
 
 app.get("/api/health", (_req, res) => {
   res.json({
@@ -34,6 +36,7 @@ async function start() {
   await mongoose.connect(
     process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/fsow"
   );
+  await seedDefaultCoupons();
   app.listen(port, () => {
     console.log(`FSOW API listening on http://localhost:${port}`);
   });
