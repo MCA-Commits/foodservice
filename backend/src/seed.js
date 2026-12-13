@@ -1,11 +1,9 @@
-import "dotenv/config";
 import mongoose from "mongoose";
+import { connectDatabase } from "./config/db.js";
 import Restaurant from "./models/Restaurant.js";
 import MenuItem from "./models/MenuItem.js";
 
-await mongoose.connect(
-  process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/fsow"
-);
+await connectDatabase();
 
 await Promise.all([Restaurant.deleteMany({}), MenuItem.deleteMany({})]);
 
