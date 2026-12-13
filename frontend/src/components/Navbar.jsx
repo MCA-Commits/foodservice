@@ -1,10 +1,12 @@
-import { Home, ShoppingBag, Utensils } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { ClipboardList, Home, ShoppingBag, Utensils } from "lucide-react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 
 export default function Navbar() {
   const { totalItems } = useCart();
   const navigate = useNavigate();
+  const { pathname } = useLocation();
+  const isOrdersPage = pathname === "/orders";
 
   return (
     <nav className="sticky top-0 z-50 border-b border-zinc-200 bg-white">
@@ -31,6 +33,18 @@ export default function Navbar() {
             aria-label="Go to home"
           >
             <Home size={19} />
+          </button>
+          <button
+            type="button"
+            onClick={() => navigate("/orders")}
+            className={`flex h-11 items-center gap-2 rounded-xl border px-3.5 text-sm font-semibold transition ${
+              isOrdersPage
+                ? "border-orange-500 bg-orange-50 text-orange-600"
+                : "border-zinc-200 bg-white text-zinc-950 hover:border-orange-500 hover:text-orange-500"
+            }`}
+          >
+            <ClipboardList size={18} />
+            <span>My Orders</span>
           </button>
           <button
             type="button"

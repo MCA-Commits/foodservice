@@ -20,6 +20,7 @@ import {
 import CartPage from "./pages/CartPage";
 import RestaurantMenu from "./pages/RestaurantMenu";
 import { CartProvider } from "./context/CartContext";
+import OrdersDashboard from "./modules/orders/pages/OrdersDashboard";
 import "./App.css";
 
 const API_BASE_URL =
@@ -142,9 +143,22 @@ function RestaurantDiscovery() {
         </a>
 
         <nav className="nav-links">
-          <a href="#home" className="active">Home</a>
-          <a href="#categories">Categories</a>
-          <a href="#restaurants">Restaurants</a>
+          <a href="#home" className="active">
+            Home
+          </a>
+          <a href="#categories">
+            Categories
+          </a>
+          <a href="#restaurants">
+            Restaurants
+          </a>
+          <button
+            type="button"
+            className="nav-btn"
+            onClick={() => navigate("/orders")}
+          >
+            My Orders
+          </button>
         </nav>
 
         <div className="location">
@@ -413,6 +427,7 @@ function App() {
           <Route path="/" element={<RestaurantDiscovery />} />
           <Route path="/restaurant/:id" element={<RestaurantMenu />} />
           <Route path="/cart" element={<CartPage />} />
+          <Route path="/orders" element={<OrdersDashboard />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </BrowserRouter>
