@@ -1,12 +1,15 @@
-import { ClipboardList, Home, ShoppingBag, Utensils } from "lucide-react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { ClipboardList, Home, LogOut, ShoppingBag, User, Utensils } from "lucide-react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 import { useCart } from "../context/CartContext";
 
 export default function Navbar() {
   const { totalItems } = useCart();
+  const { user, logout } = useAuth();
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const isOrdersPage = pathname === "/orders";
+  const isProfilePage = pathname === "/profile";
 
   return (
     <nav className="sticky top-0 z-50 border-b border-zinc-200 bg-white">
@@ -59,18 +62,47 @@ export default function Navbar() {
               </span>
             )}
           </button>
-          <a
-            href="/login.html"
-            className="flex h-11 items-center rounded-xl border border-zinc-200 bg-white px-3.5 text-sm font-semibold text-zinc-950 transition hover:border-orange-500 hover:text-orange-500"
-          >
-            Login
-          </a>
-          <a
-            href="/register.html"
-            className="flex h-11 items-center rounded-xl bg-orange-500 px-3.5 text-sm font-semibold text-white transition hover:bg-orange-600"
-          >
-            Register
-          </a>
+          {user ? (
+            <>
+              <Link
+                to="/profile"
+                className={`flex h-11 items-center gap-2 rounded-xl border px-3.5 text-sm font-semibold transition ${
+                  isProfilePage
+                    ? "border-orange-500 bg-orange-50 text-orange-600"
+                    : "border-zinc-200 bg-white text-zinc-950 hover:border-orange-500 hover:text-orange-500"
+                }`}
+              >
+                <User size={17} />
+                <span>{user.name.split(" ")[0]}</span>
+              </Link>
+              <button
+                type="button"
+                onClick={() => {
+                  logout();
+                  navigate("/");
+                }}
+                className="grid h-11 w-11 place-items-center rounded-xl border border-zinc-200 bg-white text-zinc-700 transition hover:border-orange-500 hover:text-orange-500"
+                aria-label="Sign out"
+              >
+                <LogOut size={17} />
+              </button>
+            </>
+          ) : (
+            <>
+              <Link
+                to="/login"
+                className="flex h-11 items-center rounded-xl border border-zinc-200 bg-white px-3.5 text-sm font-semibold text-zinc-950 transition hover:border-orange-500 hover:text-orange-500"
+              >
+                Login
+              </Link>
+              <Link
+                to="/register"
+                className="flex h-11 items-center rounded-xl bg-orange-500 px-3.5 text-sm font-semibold text-white transition hover:bg-orange-600"
+              >
+                Register
+              </Link>
+            </>
+          )}
         </div>
       </div>
     </nav>

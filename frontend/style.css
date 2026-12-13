@@ -1,14 +1,14 @@
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap");
 
 :root {
-  --brand: #ff5722;
-  --brand-dark: #e64a19;
-  --brand-soft: #fff2ec;
-  --ink: #1e2430;
-  --ink-muted: #5e6675;
-  --bg: #fffdfb;
+  --brand: #f97316;
+  --brand-dark: #ea580c;
+  --brand-soft: #fff7ed;
+  --ink: #0f172a;
+  --ink-muted: rgba(15, 23, 42, 0.65);
+  --bg: #ffffff;
   --surface: #ffffff;
-  --border: #e6dfd8;
+  --border: rgba(15, 23, 42, 0.14);
   --success-bg: #ecfdf3;
   --success-border: #abefc6;
   --success-text: #067647;

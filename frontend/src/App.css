@@ -114,46 +114,68 @@ a {
 }
 
 .nav-auth-login {
-  color: #292929;
-  border: 1.5px solid #e6dfd8;
-  background: #fff;
+  color: var(--fsow-black);
+  border: 1.5px solid var(--fsow-black-border);
+  background: var(--fsow-white);
 }
 
 .nav-auth-login:hover {
-  border-color: #ff5722;
-  color: #ff5722;
+  border-color: var(--fsow-orange);
+  color: var(--fsow-orange);
 }
 
 .nav-auth-register {
-  color: #fff;
-  background: #ff5722;
-  border: 1.5px solid #ff5722;
+  color: var(--fsow-white);
+  background: var(--fsow-orange);
+  border: 1.5px solid var(--fsow-orange);
 }
 
 .nav-auth-register:hover {
-  background: #e64a19;
-  border-color: #e64a19;
+  background: var(--fsow-orange-hover);
+  border-color: var(--fsow-orange-hover);
 }
 
 .nav-user-pill {
   font-size: 13px;
   font-weight: 700;
-  color: #292929;
-  background: #fff2ec;
-  border: 1px solid #ffd8c7;
+  color: var(--fsow-black);
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
   padding: 7px 12px;
   border-radius: 999px;
 }
 
 .nav-logout-btn {
-  border: 1.5px solid #e6dfd8;
-  background: #fff;
-  color: #555;
+  border: 1.5px solid var(--fsow-black-border);
+  background: var(--fsow-white);
+  color: var(--fsow-black-muted);
 }
 
 .nav-logout-btn:hover {
-  border-color: #ff5722;
-  color: #ff5722;
+  border-color: var(--fsow-orange);
+  color: var(--fsow-orange);
+}
+
+.wishlist-heart-btn {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--fsow-black-muted);
+  display: grid;
+  place-items: center;
+  transition: all 0.18s ease;
+}
+
+.wishlist-heart-btn:hover,
+.wishlist-heart-btn.active {
+  color: var(--fsow-orange);
+  border-color: var(--fsow-orange);
+  background: #fff7ed;
 }
 
 .hero {

@@ -8,7 +8,8 @@ import {
   SlidersHorizontal,
   ArrowRight,
   Utensils,
-  Bike
+  Bike,
+  Heart
 } from "lucide-react";
 import {
   BrowserRouter,
@@ -21,7 +22,15 @@ import {
 import CartPage from "./pages/CartPage";
 import CheckoutPage from "./pages/CheckoutPage";
 import RestaurantMenu from "./pages/RestaurantMenu";
+import { AuthProvider, useAuth } from "./context/AuthContext";
 import { CartProvider } from "./context/CartContext";
+import {
+  ForgotPasswordPage,
+  LoginPage,
+  RegisterPage
+} from "./modules/auth/AuthPages";
+import ProfilePage from "./modules/auth/ProfilePage";
+import ProtectedRoute from "./modules/auth/ProtectedRoute";
 import OrdersDashboard from "./modules/orders/pages/OrdersDashboard";
 import RestaurantAdminDashboard from "./modules/restaurant-admin/RestaurantAdminDashboard";
 import "./App.css";
@@ -55,23 +64,7 @@ function RestaurantDiscovery() {
   const [minRating, setMinRating] = useState("0");
   const [maxTime, setMaxTime] = useState("60");
   const [sort, setSort] = useState("relevance");
-  const [session, setSession] = useState(() => {
-    try {
-      const saved = localStorage.getItem("fsowSession");
-      return saved ? JSON.parse(saved) : null;
-    } catch {
-      return null;
-    }
-  });
-
-  const handleLogout = () => {
-    try {
-      localStorage.removeItem("fsowSession");
-    } catch {
-      // Ignore storage error
-    }
-    setSession(null);
-  };
+  const { user, logout, toggleWishlist, isWishlisted } = useAuth();
 
   useEffect(() => {
     const controller = new AbortController();
@@ -188,17 +181,19 @@ function RestaurantDiscovery() {
             <span>Bengaluru, India</span>
           </div>
 
-          {session?.name ? (
+          {user?.name ? (
             <div className="nav-auth">
-              <span className="nav-user-pill">Hi, {session.name}</span>
-              <button type="button" className="nav-logout-btn" onClick={handleLogout}>
+              <Link to="/profile" className="nav-user-pill">
+                Hi, {user.name}
+              </Link>
+              <button type="button" className="nav-logout-btn" onClick={logout}>
                 Sign Out
               </button>
             </div>
           ) : (
             <div className="nav-auth">
-              <a href="/login.html" className="nav-auth-login">Login</a>
-              <a href="/register.html" className="nav-auth-register">Register</a>
+              <Link to="/login" className="nav-auth-login">Login</Link>
+              <Link to="/register" className="nav-auth-register">Register</Link>
             </div>
           )}
         </div>
@@ -391,6 +386,23 @@ function RestaurantDiscovery() {
                   {restaurant.offers?.[0] && (
                     <span className="offer-tag">{restaurant.offers[0]}</span>
                   )}
+                  <button
+                    type="button"
+                    className={`wishlist-heart-btn ${isWishlisted(restaurant._id) ? "active" : ""}`}
+                    aria-label={`Save ${restaurant.name} to wishlist`}
+                    onClick={() => {
+                      if (!user) {
+                        navigate("/login");
+                        return;
+                      }
+                      toggleWishlist(restaurant);
+                    }}
+                  >
+                    <Heart
+                      size={16}
+                      fill={isWishlisted(restaurant._id) ? "currentColor" : "none"}
+                    />
+                  </button>
                 </div>
 
                 <div className="restaurant-info">
@@ -458,19 +470,39 @@ function RestaurantDiscovery() {
 
 function App() {
   return (
-    <CartProvider>
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<RestaurantDiscovery />} />
-          <Route path="/restaurant/:id" element={<RestaurantMenu />} />
-          <Route path="/cart" element={<CartPage />} />
-          <Route path="/checkout" element={<CheckoutPage />} />
-          <Route path="/orders" element={<OrdersDashboard />} />
-          <Route path="/partner" element={<RestaurantAdminDashboard />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </BrowserRouter>
-    </CartProvider>
+    <AuthProvider>
+      <CartProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element={<RestaurantDiscovery />} />
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/register" element={<RegisterPage />} />
+            <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+            <Route
+              path="/profile"
+              element={
+                <ProtectedRoute>
+                  <ProfilePage />
+                </ProtectedRoute>
+              }
+            />
+            <Route path="/restaurant/:id" element={<RestaurantMenu />} />
+            <Route path="/cart" element={<CartPage />} />
+            <Route path="/checkout" element={<CheckoutPage />} />
+            <Route path="/orders" element={<OrdersDashboard />} />
+            <Route
+              path="/partner"
+              element={
+                <ProtectedRoute allowedRoles={["partner", "admin"]}>
+                  <RestaurantAdminDashboard />
+                </ProtectedRoute>
+              }
+            />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </BrowserRouter>
+      </CartProvider>
+    </AuthProvider>
   );
 }
 
