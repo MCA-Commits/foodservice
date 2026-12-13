@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: fsow-foodservice-api
+    runtime: python
+    rootDir: backend
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    healthCheckPath: /api/health
+    envVars:
+      - key: MONGODB_URI
+        sync: false
+      - key: CORS_ORIGINS
+        value: https://fsow-foodservice-web.onrender.com
+
+  - type: web
+    name: fsow-foodservice-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: "npm ci && npm run build"
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_BASE_URL
+        fromService:
+          type: web
+          name: fsow-foodservice-api
+          envVarKey: RENDER_EXTERNAL_URL
