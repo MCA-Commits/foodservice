@@ -4,6 +4,7 @@ import { DietaryBadge } from "./DietaryBadge";
 
 export default function DishCustomizationModal({
   dish,
+  restaurant,
   onClose,
   onAdd
 }) {
@@ -47,8 +48,13 @@ export default function DishCustomizationModal({
     onAdd({
       id: dish._id,
       name: dish.name,
+      description: dish.description,
       image: dish.image,
       isVeg: dish.isVeg,
+      restaurantName: restaurant?.name || "",
+      restaurantCuisine: (restaurant?.cuisine || []).join(" • "),
+      restaurantArea: restaurant?.address || "",
+      restaurantImage: restaurant?.coverImage || restaurant?.logoImage || "",
       portionSize: portion?.name || "Regular",
       spiceLevel,
       addOns: selectedAddOns,
