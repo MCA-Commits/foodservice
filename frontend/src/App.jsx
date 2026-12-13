@@ -44,7 +44,6 @@ const deliveryMinutes = (restaurant) => {
 
 function RestaurantDiscovery() {
   const navigate = useNavigate();
-  const [activeView, setActiveView] = useState("home");
   const [restaurants, setRestaurants] = useState([]);
   const [loadingRestaurants, setLoadingRestaurants] = useState(true);
   const [restaurantError, setRestaurantError] = useState("");
@@ -138,35 +137,25 @@ function RestaurantDiscovery() {
 
       {/* Navigation */}
       <header className="navbar">
-        <a href="#" className="logo" onClick={() => setActiveView("home")}>
+        <a href="#" className="logo">
           <span className="logo-icon">🍴</span>
           FSOW<span className="logo-dot">.</span>
         </a>
 
         <nav className="nav-links">
-          <a
-            href="#home"
-            className={activeView === "home" ? "active" : ""}
-            onClick={() => setActiveView("home")}
-          >
+          <a href="#home" className="active">
             Home
           </a>
-          <a
-            href="#categories"
-            onClick={() => setActiveView("home")}
-          >
+          <a href="#categories">
             Categories
           </a>
-          <a
-            href="#restaurants"
-            onClick={() => setActiveView("home")}
-          >
+          <a href="#restaurants">
             Restaurants
           </a>
           <button
             type="button"
-            className={`nav-btn ${activeView === "orders" ? "active" : ""}`}
-            onClick={() => setActiveView("orders")}
+            className="nav-btn"
+            onClick={() => navigate("/orders")}
           >
             My Orders
           </button>
@@ -178,10 +167,6 @@ function RestaurantDiscovery() {
         </div>
       </header>
 
-      {activeView === "orders" ? (
-        <OrdersDashboard onBackToHome={() => setActiveView("home")} />
-      ) : (
-        <>
       {/* Hero Section */}
       <section className="hero" id="home">
         <div className="hero-content">
@@ -420,8 +405,6 @@ function RestaurantDiscovery() {
           )}
         </div>
       </section>
-        </>
-      )}
 
       {/* Footer */}
       <footer className="footer">
@@ -444,6 +427,7 @@ function App() {
           <Route path="/" element={<RestaurantDiscovery />} />
           <Route path="/restaurant/:id" element={<RestaurantMenu />} />
           <Route path="/cart" element={<CartPage />} />
+          <Route path="/orders" element={<OrdersDashboard />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </BrowserRouter>

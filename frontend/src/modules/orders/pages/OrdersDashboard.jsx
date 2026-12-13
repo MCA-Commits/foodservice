@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import {
   ArrowLeft,
   CheckCircle2,
@@ -8,6 +9,8 @@ import {
   RotateCcw,
   Star,
 } from "lucide-react";
+import Navbar from "../../../components/Navbar";
+import { useCart } from "../../../context/CartContext";
 import {
   ORDER_STATUS_FLOW,
   ORDER_STATUS_META,
@@ -22,6 +25,8 @@ import ReviewModal from "../components/ReviewModal";
 import "../orders.css";
 
 function OrdersDashboard({ onBackToHome }) {
+  const navigate = useNavigate();
+  const { addItem } = useCart();
   const [orders, setOrders] = useState(initialMockOrders);
   const [activeTab, setActiveTab] = useState("active");
   const [sessionCompletedIds, setSessionCompletedIds] = useState([]);
@@ -110,27 +115,33 @@ function OrdersDashboard({ onBackToHome }) {
   };
 
   const handleReorder = (sourceOrder) => {
-    const randomSuffix = Math.floor(1000 + Math.random() * 9000);
-    const newOrder = {
-      ...sourceOrder,
-      id: `FSOW-${randomSuffix}`,
-      status: "placed",
-      etaMinutes: ORDER_STATUS_META.placed.defaultEtaMinutes,
-      placedAt: "Just now",
-      deliveredAt: null,
-      deliveryPartner: null,
-      review: null,
-    };
+    (sourceOrder.items || []).forEach((item) => {
+      const addonsList = item.addons || [];
+      const addonsTotal = addonsList.reduce(
+        (sum, addon) => sum + (addon.price || 0),
+        0
+      );
 
-    setOrders((prevOrders) => [newOrder, ...prevOrders]);
-    setActiveTab("active");
-    setToastMessage(
-      `Reordered from ${sourceOrder.restaurantName}! Tracking ${newOrder.id} live.`
-    );
+      addItem({
+        id: item.id,
+        name: item.name,
+        image: item.image || sourceOrder.restaurantImage,
+        isVeg: Boolean(item.isVeg),
+        portionSize: item.portion || "Regular",
+        spiceLevel: item.spiceLevel || "",
+        addOns: addonsList.map((addon) => addon.name),
+        quantity: item.quantity,
+        unitPrice: item.basePrice + addonsTotal,
+      });
+    });
+
+    navigate("/cart");
   };
 
   return (
-    <div className="orders-module">
+    <>
+      <Navbar />
+      <div className="orders-module">
       {/* Banner */}
       <section className="orders-banner">
         <div className="orders-banner-inner">
@@ -187,15 +198,13 @@ function OrdersDashboard({ onBackToHome }) {
             </button>
           </div>
 
-          {onBackToHome && (
-            <button
-              type="button"
-              className="orders-back-btn"
-              onClick={onBackToHome}
-            >
-              <ArrowLeft size={16} /> Browse Restaurants
-            </button>
-          )}
+          <button
+            type="button"
+            className="orders-back-btn"
+            onClick={() => (onBackToHome ? onBackToHome() : navigate("/"))}
+          >
+            <ArrowLeft size={16} /> Browse Restaurants
+          </button>
         </div>
 
         {toastMessage && (
@@ -385,7 +394,8 @@ function OrdersDashboard({ onBackToHome }) {
           onSubmitReview={handleSubmitReview}
         />
       )}
-    </div>
+      </div>
+    </>
   );
 }
 
