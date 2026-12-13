@@ -286,7 +286,7 @@ A unified codebase supports three distinct user experiences—**Customer**, **Re
 | Styling                | Tailwind CSS                               |
 | Routing                | React Router (`react-router-dom`)          |
 | State Management       | React Context API (`AuthContext`, `CartContext`) |
-| Backend & Database     | Firebase (Firestore & Authentication) / Supabase |
+| Backend & Database     | MongoDB , Python Flash API                 |
 | Icons                  | Lucide React (`lucide-react`)              |
 | Version Control        | Git and GitHub Organization                |
 | Development IDE        | Google Antigravity / VS Code               |

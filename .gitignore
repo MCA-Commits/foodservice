@@ -2,5 +2,15 @@ node_modules/
 **/node_modules/
 dist/
 **/dist/
+.venv/
+**/.venv/
+.vite/
+**/.vite/
+__pycache__/
+**/__pycache__/
+*.py[cod]
 .env
 .env.*
+!.env.example
+!**/.env.example
+*.log
