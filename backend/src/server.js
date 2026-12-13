@@ -11,23 +11,48 @@ import menuRoutes from "./routes/menuRoutes.js";
 
 const app = express();
 
+let initPromise = null;
+
+async function ensureInitialized() {
+  if (!initPromise) {
+    initPromise = (async () => {
+      await connectDatabase();
+      await seedDefaultCoupons();
+    })().catch((error) => {
+      initPromise = null;
+      throw error;
+    });
+  }
+  return initPromise;
+}
+
 app.use(cors({ origin: ALLOWED_ORIGINS }));
 app.use(express.json());
+app.use(async (_req, _res, next) => {
+  try {
+    await ensureInitialized();
+    next();
+  } catch (error) {
+    next(error);
+  }
+});
 app.use(healthRoutes);
 app.use(menuRoutes);
 app.use(checkoutRoutes);
 app.use(authRoutes);
 app.use(errorHandler);
 
-async function start() {
-  await connectDatabase();
-  await seedDefaultCoupons();
-  app.listen(PORT, () => {
-    console.log(`FSOW API listening on http://localhost:${PORT}`);
-  });
+if (!process.env.VERCEL) {
+  ensureInitialized()
+    .then(() => {
+      app.listen(PORT, () => {
+        console.log(`FSOW API listening on http://localhost:${PORT}`);
+      });
+    })
+    .catch((error) => {
+      console.error("Failed to start server:", error);
+      process.exit(1);
+    });
 }
 
-start().catch((error) => {
-  console.error("Failed to start server:", error);
-  process.exit(1);
-});
+export default app;
