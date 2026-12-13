@@ -4,6 +4,7 @@ import cors from "cors";
 import mongoose from "mongoose";
 import checkoutRoutes, { seedDefaultCoupons } from "./routes/checkoutRoutes.js";
 import menuRoutes from "./routes/menuRoutes.js";
+import authRoutes from "./routes/authRoutes.js";
 
 const app = express();
 const port = Number(process.env.PORT) || 5000;
@@ -18,6 +19,7 @@ app.use(cors({ origin: allowedOrigins }));
 app.use(express.json());
 app.use(menuRoutes);
 app.use(checkoutRoutes);
+app.use(authRoutes);
 
 app.get("/api/health", (_req, res) => {
   res.json({

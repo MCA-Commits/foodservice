@@ -62,15 +62,26 @@ a {
   gap: 35px;
 }
 
-.nav-links a {
+.nav-links a,
+.nav-links .nav-btn {
   font-size: 14px;
   font-weight: 600;
   color: var(--fsow-black-muted);
+  background: transparent;
+  border: none;
+  padding: 0;
 }
 
 .nav-links a:hover,
+.nav-links .nav-btn:hover,
 .nav-links .active {
   color: var(--fsow-orange);
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
 }
 
 .location {
@@ -84,6 +95,87 @@ a {
 
 .location svg {
   color: var(--fsow-orange);
+}
+
+.nav-auth {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-auth-login,
+.nav-auth-register,
+.nav-logout-btn {
+  padding: 9px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  transition: all 0.18s ease;
+}
+
+.nav-auth-login {
+  color: var(--fsow-black);
+  border: 1.5px solid var(--fsow-black-border);
+  background: var(--fsow-white);
+}
+
+.nav-auth-login:hover {
+  border-color: var(--fsow-orange);
+  color: var(--fsow-orange);
+}
+
+.nav-auth-register {
+  color: var(--fsow-white);
+  background: var(--fsow-orange);
+  border: 1.5px solid var(--fsow-orange);
+}
+
+.nav-auth-register:hover {
+  background: var(--fsow-orange-hover);
+  border-color: var(--fsow-orange-hover);
+}
+
+.nav-user-pill {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--fsow-black);
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  padding: 7px 12px;
+  border-radius: 999px;
+}
+
+.nav-logout-btn {
+  border: 1.5px solid var(--fsow-black-border);
+  background: var(--fsow-white);
+  color: var(--fsow-black-muted);
+}
+
+.nav-logout-btn:hover {
+  border-color: var(--fsow-orange);
+  color: var(--fsow-orange);
+}
+
+.wishlist-heart-btn {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--fsow-black-muted);
+  display: grid;
+  place-items: center;
+  transition: all 0.18s ease;
+}
+
+.wishlist-heart-btn:hover,
+.wishlist-heart-btn.active {
+  color: var(--fsow-orange);
+  border-color: var(--fsow-orange);
+  background: #fff7ed;
 }
 
 .hero {
@@ -546,6 +638,11 @@ a {
     width: 100%;
     justify-content: space-between;
     gap: 10px;
+  }
+
+  .nav-right {
+    gap: 10px;
+    flex-wrap: wrap;
   }
 
   .location {
