@@ -5,14 +5,13 @@
   "type": "module",
   "description": "FSOW food ordering application",
   "scripts": {
-    "dev": "concurrently \"npm run server\" \"vite\"",
+    "dev": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "lint": "npm --prefix frontend run lint",
+    "preview": "npm --prefix frontend run preview",
+    "checkout:dev": "concurrently \"npm run server\" \"vite\"",
     "server": "node --watch server/index.js",
-    "build": "vite build",
-    "start": "node server/index.js",
-    "preview": "vite preview",
-    "frontend:dev": "npm --prefix frontend run dev",
-    "frontend:build": "npm --prefix frontend run build",
-    "frontend:lint": "npm --prefix frontend run lint"
+    "start": "node server/index.js"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
